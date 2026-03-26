@@ -1,0 +1,20 @@
+<ValueSet xmlns="http://hl7.org/fhir">
+    <id value="liquidunits"/>
+    <url value="https://example.org/ValueSet/liquidunits"/>
+    <version value="5.0.0"/>
+    <name value="LiquidUnits"/>
+    <title value="Liquid Units"/>
+    <status value="active"/>
+    <experimental value="true"/>
+    <publisher value="Example Publisher"/>
+    <description value="A value set of liquid units."/>
+    <compose>
+        <include>
+            <system value="http://unitsofmeasure.org" />
+            <concept>
+                <code value="ml"/>
+                <display value="ml"/>
+            </concept>
+        </include>
+    </compose>
+</ValueSet>

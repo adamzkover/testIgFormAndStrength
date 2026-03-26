@@ -1,0 +1,26 @@
+<StructureDefinition xmlns="http://hl7.org/fhir">
+    <id value="Example-FormAndStrengthMatch" />
+    <url value="https://example.org/StructureDefinition/Example-FormAndStrengthMatch" />
+    <name value="ExampleFormAndStrengthMatch" />
+    <title value="Example Form and Strength Match" />
+    <status value="draft" />
+    <description value="A profile that checks if the Ingredient unit and the MPD dose form are compatible" />
+    <fhirVersion value="5.0.0" />
+    <kind value="resource" />
+    <abstract value="false" />
+    <type value="Ingredient" />
+    <baseDefinition value="http://hl7.org/fhir/StructureDefinition/Ingredient" />
+    <derivation value="constraint" />
+    <differential>
+        <element id="Ingredient">
+            <path value="Ingredient" />
+            <condition value="liquidFormHasLiquidUnit" />
+            <constraint>
+                <key value="liquidFormHasLiquidUnit" />
+                <severity value="error" />
+                <human value="A liquid form must have a corresponding liquid unit" />
+                <expression value="$this.substance.strength.presentation.code.memberOf('https://example.org/ValueSet/liquidunits') implies $this.for.resolve().combinedPharmaceuticalDoseForm.coding.memberOf('https://example.org/ValueSet/liquiddoseforms')" />
+            </constraint>
+        </element>
+    </differential>
+</StructureDefinition>

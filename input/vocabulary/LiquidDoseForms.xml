@@ -1,0 +1,20 @@
+<ValueSet xmlns="http://hl7.org/fhir">
+    <id value="liquiddoseforms"/>
+    <url value="https://example.org/ValueSet/liquiddoseforms"/>
+    <version value="5.0.0"/>
+    <name value="LiquidDoseForms"/>
+    <title value="Liquid Dose Forms"/>
+    <status value="active"/>
+    <experimental value="true"/>
+    <publisher value="Example Publisher"/>
+    <description value="A value set of liquid dose forms."/>
+    <compose>
+        <include>
+            <system value="http://snomed.info/sct" />
+            <concept>
+                <code value="385219001" />
+                <display value="Solution for injection" />
+            </concept>
+        </include>
+    </compose>
+</ValueSet>

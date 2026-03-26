@@ -1,0 +1,36 @@
+<Ingredient xmlns="http://hl7.org/fhir">
+    <id value="Ingredient-Paracetamol-50-ml-Solid" />
+    <meta>
+        <profile value="https://example.org/StructureDefinition/Example-FormAndStrengthMatch" />
+    </meta>
+    <status value="active" />
+    <for>
+        <reference value="MedicinalProductDefinition/MPD-Solid" />
+    </for>
+    <role>
+        <coding>
+            <system value="http://snomed.info/sct" />
+            <code value="105590001" />
+            <display value="Substance" />
+        </coding>
+    </role>
+    <substance>
+        <code>
+            <concept>
+                <coding>
+                    <system value="http://snomed.info/sct" />
+                    <code value="387517004" />
+                    <display value="Paracetamol (substance)" />
+                </coding>
+            </concept>
+        </code>
+        <strength>
+            <presentationQuantity>
+                <value value="50" />
+                <unit value="ml" />
+                <system value="http://unitsofmeasure.org" />
+                <code value="ml" />
+            </presentationQuantity>
+        </strength>
+    </substance>
+</Ingredient>
