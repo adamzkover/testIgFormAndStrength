@@ -1,0 +1,24 @@
+<ValueSet xmlns="http://hl7.org/fhir">
+    <id value="allunits"/>
+    <url value="https://example.org/ValueSet/allunits"/>
+    <version value="5.0.0"/>
+    <name value="AllUnits"/>
+    <title value="All Units"/>
+    <status value="active"/>
+    <experimental value="true"/>
+    <publisher value="Example Publisher"/>
+    <description value="A value set of all units."/>
+    <compose>
+        <include>
+            <system value="http://unitsofmeasure.org" />
+            <concept>
+                <code value="mg" />
+                <display value="mg" />
+            </concept>
+            <concept>
+                <code value="ml" />
+                <display value="ml" />
+            </concept>
+        </include>
+    </compose>
+</ValueSet>

@@ -1,0 +1,57 @@
+<StructureDefinition xmlns="http://hl7.org/fhir">
+    <id value="Example-MpdConditionalBinding" />
+    <url value="https://example.org/StructureDefinition/Example-MpdConditionalBinding" />
+    <name value="ExampleMpdConditionalBinding" />
+    <title value="Example MPD Conditional Binding" />
+    <status value="draft" />
+    <experimental value="true" />
+    <description value="A profile that defines a conditional binding between liquid units and MPD dose forms" />
+    <fhirVersion value="5.0.0" />
+    <kind value="resource" />
+    <abstract value="false" />
+    <type value="Ingredient" />
+    <baseDefinition value="http://hl7.org/fhir/StructureDefinition/Ingredient" />
+    <derivation value="constraint" />
+    <differential>
+        <element id="Ingredient.substance.strength.presentation">
+            <path value="Ingredient.substance.strength.presentation[x]" />
+            <type>
+                <code value="Quantity" />
+            </type>
+        </element>
+        <element id="Ingredient.substance.strength.presentation.code">
+            <path value="Ingredient.substance.strength.presentation[x].code" />
+            <binding>
+                <strength value="required" />
+                <valueSet value="https://example.org/ValueSet/allunits" />
+                <additional>
+                    <purpose value="required" />
+                    <valueSet value="https://example.org/ValueSet/liquidunits" />
+                    <usage>
+                        <code>
+                            <!-- Is system the same as the current StructureDefinition URL? -->
+                            <system value="https://example.org/StructureDefinition/Example-MpdConditionalBinding" />
+                            <!--
+                            This is a valid code:
+                            <code value="Ingredient.role" />
+                            -->
+                            <!-- Can we refer outside the resource like this? -->
+                            <code value="Ingredient.for.resolve().combinedPharmaceuticalDoseForm.coding" />
+                            <!--
+                            This results in error:
+                            Unknown code 'Ingredient.for.resolve().combinedPharmaceuticalDoseForm.coding' in the CodeSystem 'https://example.org/StructureDefinition/Example-MpdConditionalBinding' version '0.1.0'
+                            -->
+                        </code>
+                        <!-- How do I define membership in a ValueSet and not just a single code? -->
+                        <valueCodeableConcept>
+                            <coding>
+                                <system value="http://snomed.info/sct" />
+                                <code value="385219001" />
+                            </coding>
+                        </valueCodeableConcept>
+                    </usage>
+                </additional>
+            </binding>
+        </element>
+    </differential>
+</StructureDefinition>

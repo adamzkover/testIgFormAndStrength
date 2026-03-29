@@ -4,6 +4,7 @@
     <name value="ExampleFormAndStrengthMatch" />
     <title value="Example Form and Strength Match" />
     <status value="draft" />
+    <experimental value="true" />
     <description value="A profile that checks if the Ingredient unit and the MPD dose form are compatible" />
     <fhirVersion value="5.0.0" />
     <kind value="resource" />

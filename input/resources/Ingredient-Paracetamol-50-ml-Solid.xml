@@ -2,6 +2,7 @@
     <id value="Ingredient-Paracetamol-50-ml-Solid" />
     <meta>
         <profile value="https://example.org/StructureDefinition/Example-FormAndStrengthMatch" />
+        <profile value="https://example.org/StructureDefinition/Example-MpdConditionalBinding" />
     </meta>
     <status value="active" />
     <for>
