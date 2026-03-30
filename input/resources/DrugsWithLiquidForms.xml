@@ -1,0 +1,19 @@
+<Group xmlns="http://hl7.org/fhir">
+    <id value="DrugsWithLiquidForms" />
+    <name value="Medicines with liquid dose forms" />
+    <description value="A Group for medicines with liquid dose forms" />
+    <type value="medication" />
+    <membership value="definitional" />
+    <characteristic>
+        <code>
+            <text value="The dose form of the medication" />
+        </code>
+        <!-- Consider also valueReference to the value set of liquid forms. -->
+        <!-- However, the value is not the value set, the value is expected to be *in* the value set. -->
+        <valueExpression>
+            <language value="text/fhirpath" />
+            <expression value="combinedPharmaceuticalDoseForm.coding.memberOf('https://example.org/ValueSet/liquiddoseforms')" />
+        </valueExpression>
+        <exclude value="false" />
+    </characteristic>
+</Group>

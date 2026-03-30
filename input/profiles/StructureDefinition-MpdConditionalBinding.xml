@@ -29,26 +29,13 @@
                     <valueSet value="https://example.org/ValueSet/liquidunits" />
                     <usage>
                         <code>
-                            <!-- Is system the same as the current StructureDefinition URL? -->
                             <system value="https://example.org/StructureDefinition/Example-MpdConditionalBinding" />
-                            <!--
-                            This is a valid code:
-                            <code value="Ingredient.role" />
-                            -->
-                            <!-- Can we refer outside the resource like this? -->
-                            <code value="Ingredient.for.resolve().combinedPharmaceuticalDoseForm.coding" />
-                            <!--
-                            This results in error:
-                            Unknown code 'Ingredient.for.resolve().combinedPharmaceuticalDoseForm.coding' in the CodeSystem 'https://example.org/StructureDefinition/Example-MpdConditionalBinding' version '0.1.0'
-                            -->
+                            <!-- Would this resolve the referenced resource, and not just test the fields of the reference? -->
+                            <code value="Ingredient.for" />
                         </code>
-                        <!-- How do I define membership in a ValueSet and not just a single code? -->
-                        <valueCodeableConcept>
-                            <coding>
-                                <system value="http://snomed.info/sct" />
-                                <code value="385219001" />
-                            </coding>
-                        </valueCodeableConcept>
+                        <valueReference>
+                            <reference value="Group/DrugsWithLiquidForms"/>
+                        </valueReference>
                     </usage>
                 </additional>
             </binding>

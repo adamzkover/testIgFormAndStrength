@@ -9,7 +9,7 @@
     <experimental value="true" />
     <publisher value="testIgFormAndStrength" />
     <packageId value="testIgFormAndStrength" />
-    <fhirVersion value="5.0.0" />
+    <fhirVersion value="6.0.0-ballot3" />
     <definition>
 
         <resource>
